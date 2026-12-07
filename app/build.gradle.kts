@@ -76,12 +76,14 @@ android {
             applicationIdSuffix = ".debug"
             manifestPlaceholders["admobAppId"] = admobTestAppId
             buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"$admobTestBannerUnitId\"")
+            buildConfigField("boolean", "USING_TEST_ADS", "true")
         }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             manifestPlaceholders["admobAppId"] = admobReleaseAppId
             buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"$admobReleaseBannerUnitId\"")
+            buildConfigField("boolean", "USING_TEST_ADS", "${admobReleaseAppId == admobTestAppId}")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -150,6 +152,7 @@ detekt {
 dependencies {
     implementation(libs.fossify.commons)
     implementation(libs.google.play.services.ads)
+    implementation(libs.google.user.messaging.platform)
     implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.autofittextview)
     implementation(libs.ezvcard)

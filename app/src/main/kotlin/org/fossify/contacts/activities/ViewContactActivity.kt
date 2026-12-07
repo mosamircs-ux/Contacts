@@ -61,7 +61,10 @@ class ViewContactActivity : ContactActivity() {
         showFields = config.showContactFields
         setupMenu()
         binding.contactAdContainer.post {
-            bannerAdView = AdMobHelper.loadAdaptiveBanner(this, binding.contactAdContainer)
+            AdMobHelper.requestConsentAndLoadBanner(this, binding.contactAdContainer) { adView ->
+                bannerAdView?.destroy()
+                bannerAdView = adView
+            }
         }
     }
 

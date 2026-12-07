@@ -17,9 +17,10 @@ indicatorfastscroll = "4524cd0b61"
 #Room
 room = "2.8.5"
 #Fossify
-commons = "7.1.3"
+commons = "7.1.3-lumina1"
 #Google Mobile Ads
 play-services-ads = "23.6.0"
+user-messaging-platform = "3.1.0"
 #Gradle
 gradlePlugins-agp = "9.5.1"
 #build
@@ -47,6 +48,7 @@ compose-detekt = { module = "io.nlopez.compose.rules:detekt", version.ref = "det
 fossify-commons = { module = "org.fossify:commons", version.ref = "commons" }
 #Google Mobile Ads
 google-play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "play-services-ads" }
+google-user-messaging-platform = { module = "com.google.android.ump:user-messaging-platform", version.ref = "user-messaging-platform" }
 [bundles]
 room = [
     "androidx-room-ktx",

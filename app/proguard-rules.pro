@@ -6,3 +6,7 @@
 -keep class ezvcard.parameter.** {
     <init>(...);
 }
+
+# Google Mobile Ads (AdMob) & User Messaging Platform (UMP)
+-keep class com.google.android.gms.ads.** { *; }
+-keep class com.google.android.ump.** { *; }

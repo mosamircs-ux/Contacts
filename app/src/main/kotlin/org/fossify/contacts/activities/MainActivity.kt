@@ -65,7 +65,10 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
         storeStateVariables()
         setupTabs()
         binding.mainAdContainer.post {
-            bannerAdView = AdMobHelper.loadAdaptiveBanner(this, binding.mainAdContainer)
+            AdMobHelper.requestConsentAndLoadBanner(this, binding.mainAdContainer) { adView ->
+                bannerAdView?.destroy()
+                bannerAdView = adView
+            }
         }
         checkContactPermissions()
         checkWhatsNewDialog()
